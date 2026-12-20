@@ -1,0 +1,50 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    command:
+      - start-dev
+      - --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_HOSTNAME: "http://localhost:19080"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run node setup.mjs}
+    ports:
+      - "127.0.0.1:19080:8080"
+    volumes:
+      - ./realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+
+  app-a:
+    build: ./app
+    environment:
+      APP_NAME: "App A"
+      PORT: 3000
+      BASE_URL: "http://localhost:13001"
+      CLIENT_ID: "app-a"
+      CLIENT_SECRET: ${CLIENT_A:?Run node setup.mjs}
+      REDIRECT_URI: "http://localhost:13001/callback"
+      POST_LOGOUT_REDIRECT_URI: "http://localhost:13001"
+      KEYCLOAK_PUBLIC_ISSUER: "http://localhost:19080/realms/gid"
+      KEYCLOAK_ISSUER: "http://keycloak:8080/realms/gid"
+      EXPECTED_AUD: "app-a"
+    ports:
+      - "127.0.0.1:13001:3000"
+    depends_on:
+      - keycloak
+
+  app-b:
+    build: ./app
+    environment:
+      APP_NAME: "App B"
+      PORT: 3000
+      BASE_URL: "http://localhost:13002"
+      CLIENT_ID: "app-b"
+      CLIENT_SECRET: ${CLIENT_B:?Run node setup.mjs}
+      REDIRECT_URI: "http://localhost:13002/callback"
+      POST_LOGOUT_REDIRECT_URI: "http://localhost:13002"
+      KEYCLOAK_PUBLIC_ISSUER: "http://localhost:19080/realms/gid"
+      KEYCLOAK_ISSUER: "http://keycloak:8080/realms/gid"
+      EXPECTED_AUD: "app-b"
+    ports:
+      - "127.0.0.1:13002:3000"
+    depends_on:
+      - keycloak

@@ -1,0 +1,15 @@
+{
+  "name": "gid-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "jose": "^5.9.6",
+    "openid-client": "^5.7.0"
+  }
+}

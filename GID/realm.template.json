@@ -1,0 +1,78 @@
+{
+  "realm": "gid",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      {
+        "name": "user"
+      },
+      {
+        "name": "admin"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "alice",
+      "enabled": true,
+      "realmRoles": [
+        "user"
+      ]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "realmRoles": [
+        "user",
+        "admin"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "app-a",
+      "name": "App A",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:13001/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:13001"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:13001/*"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles"
+      ]
+    },
+    {
+      "clientId": "app-b",
+      "name": "App B",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:13002/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:13002"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:13002/*"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles"
+      ]
+    }
+  ]
+}
