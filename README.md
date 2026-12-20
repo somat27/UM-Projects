@@ -51,9 +51,6 @@ A consolidated hub for my University of Minho projects. Each entry below include
   - Highlights: run commands with `|`, `<`, `>`, refreshable process view with load averages and per‑PID details.
   - Read more: [UM-SO](UM-SO/README.md)
 
-**Additional coursework**
-- [GID](GID/README.md) — Two Node.js applications sharing a Keycloak login with role-based access control.
-
 **Notes**
 - Most projects are Windows‑friendly; `UM-SO` targets Linux (procfs/POSIX).
 - Binaries are not committed; build/run instructions live in each project’s README.
